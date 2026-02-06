@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Shop OOP</title>
+</head>
+<body>
+
+    <h1>ร้านค้า (OOP Example)</h1>
+
+    <button onclick="addPen()">เพิ่มปากกา</button>
+    <button onclick="addBook()">เพิ่มสมุด</button>
+    <button onclick="checkout()">ชำระเงิน</button>
+
+    <p id="result"></p>
+
+    <script>
+        // ===== Class Product =====
+        class Product {
+            constructor(name, price) {
+                this.name = name;
+                this.price = price;
+            }
+        }
+
+        // ===== Class Cart =====
+        class Cart {
+            constructor() {
+                this.items = [];
+            }
+
+            addProduct(product) {
+                this.items.push(product);
+            }
+
+            getTotalPrice() {
+                let total = 0;
+                this.items.forEach(item => {
+                    total += item.price;
+                });
+                return total;
+            }
+        }
+
+        // ===== Class Customer =====
+        class Customer {
+            constructor(name) {
+                this.name = name;
+                this.cart = new Cart();
+            }
+
+            addToCart(product) {
+                this.cart.addProduct(product);
+            }
+
+            checkout() {
+                return `${this.name} ต้องจ่ายทั้งหมด ${this.cart.getTotalPrice()} บาท`;
+            }
+        }
+
+        // ===== Object =====
+        const customer = new Customer("สมชาย");
+
+        const pen = new Product("ปากกา", 10);
+        const book = new Product("สมุด", 40);
+
+        // ===== Functions =====
+        function addPen() {
+            customer.addToCart(pen);
+            document.getElementById("result").innerText = "เพิ่มปากกาแล้ว";
+        }
+
+        function addBook() {
+            customer.addToCart(book);
+            document.getElementById("result").innerText = "เพิ่มสมุดแล้ว";
+        }
+
+        function checkout() {
+            document.getElementById("result").innerText = customer.checkout();
+        }
+    </script>
+
+</body>
+</html>
